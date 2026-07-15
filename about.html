@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Emberleaf Cedar Loft</title>
+  <!-- fonts: Work Sans + Crimson Text (premium serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (handcrafted minimal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2c2b28;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    /* ----- brand identity / logo concept ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      background: #b15e3c;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 8px 16px -6px rgba(176, 94, 60, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-symbol {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .logo-text {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #2c2b28;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #b15e3c;
+      font-style: italic;
+    }
+
+    /* ----- typography (premium) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.2rem 0 1rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      margin: 1.8rem 0 0.8rem;
+    }
+
+    /* ----- navigation (unique floating + underline) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b15e3c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b15e3c;
+    }
+
+    /* ----- about page hero (storytelling) ----- */
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8rem;
+      margin: 3rem 0 3.5rem;
+      background: #f5efe8;
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 18px 30px -18px rgba(44, 43, 40, 0.12);
+    }
+
+    .about-hero .content {
+      align-self: center;
+    }
+
+    .about-hero .content .category-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: #b15e3c;
+      color: #faf7f2;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-hero h1 {
+      margin: 0.2rem 0 0.6rem;
+    }
+
+    .about-hero .lead {
+      font-size: 1.2rem;
+      opacity: 0.85;
+      margin-bottom: 1.4rem;
+    }
+
+    .about-hero .hero-image {
+      background: #d6c9ba;
+      border-radius: 60px 20px 60px 20px;
+      min-height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="%23b15e3c" opacity="0.15"/><path d="M80 180 Q160 90 250 140 Q320 180 380 120 L380 280 L80 280 Z" fill="%23b15e3c" opacity="0.25"/><circle cx="120" cy="80" r="40" fill="%23b15e3c" opacity="0.2"/><circle cx="300" cy="70" r="50" fill="%23b15e3c" opacity="0.15"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* mission / values cards */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .value-card {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 50px 10px 50px 10px;
+      box-shadow: 0 10px 24px -12px rgba(0,0,0,0.08);
+      border: 1px solid #f0eae3;
+      transition: all 0.25s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 40px -18px rgba(176, 94, 60, 0.2);
+      border-color: #b15e3c30;
+    }
+
+    .value-card .emoji-big {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .value-card h3 {
+      font-size: 1.4rem;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    .value-card p {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    /* longform story / timeline */
+    .story-block {
+      background: #fcf9f5;
+      padding: 2.5rem 3rem;
+      border-radius: 90px 20px 90px 20px;
+      margin: 3rem 0;
+    }
+
+    .story-block h2 {
+      margin-top: 0;
+    }
+
+    .story-block .milestone {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid #e3dbd1;
+    }
+
+    .story-block .milestone:last-child {
+      border-bottom: none;
+    }
+
+    .story-block .year {
+      font-weight: 600;
+      color: #b15e3c;
+      min-width: 70px;
+      font-family: 'Crimson Text', serif;
+      font-size: 1.2rem;
+    }
+
+    .story-block .desc {
+      opacity: 0.85;
+    }
+
+    /* team grid (simple) */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .team-member {
+      background: #f5efe8;
+      padding: 1.8rem 1.5rem;
+      border-radius: 60px 10px 60px 10px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .team-member:hover {
+      background: #ede4da;
+    }
+
+    .team-member .avatar {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      background: #b15e3c30;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      margin-bottom: 0.8rem;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="25" fill="%23b15e3c" opacity="0.2"/><circle cx="50" cy="85" r="35" fill="%23b15e3c" opacity="0.15"/></svg>');
+      background-size: cover;
+    }
+
+    .team-member h4 {
+      font-family: 'Crimson Text', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .team-member .role {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #b15e3c;
+    }
+
+    /* footer - handcrafted */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 2px solid #e3dbd1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer .col h4 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #b15e3c;
+    }
+
+    .footer .col a {
+      display: block;
+      text-decoration: none;
+      color: #2c2b28;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+      transition: 0.15s;
+    }
+    .footer .col a:hover {
+      opacity: 1;
+      color: #b15e3c;
+    }
+
+    .footer-small {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #e3dbd1;
+      padding-top: 1.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .about-hero {
+        grid-template-columns: 1fr;
+        border-radius: 50px 10px 50px 10px;
+        padding: 1.8rem;
+      }
+      .values-grid, .team-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-bar { flex-direction: column; gap: 0.8rem; align-items: start; }
+      .nav-links { gap: 1.2rem; font-size: 0.8rem; }
+      .values-grid, .team-grid { grid-template-columns: 1fr; }
+      .footer { grid-template-columns: 1fr; }
+      .story-block { padding: 1.5rem; }
+    }
+
+    /* extras */
+    .inline-icon {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #b15e3c;
+      border-radius: 30% 70% 40% 60%;
+      margin-right: 8px;
+    }
+
+    .btn-outline {
+      border: 1px solid #2c2b28;
+      background: transparent;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: default;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .btn-outline:hover {
+      background: #2c2b28;
+      color: #faf7f2;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (same as homepage) -->
+  <nav class="nav-bar">
+    <a href="#" class="brand">
+      <span class="logo-symbol"></span>
+      <span class="logo-text">Emberleaf<span>·cedar</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+      <a href="categories.html">Categories</a>
+      <a href="disclamier.html">Disclaimer</a>
+    </div>
+  </nav>
+
+  <!-- about hero -->
+  <div class="about-hero">
+    <div class="content">
+      <span class="category-tag">✦ about the loft</span>
+      <h1>Grounded stories,<br />wildly crafted</h1>
+      <p class="lead">Emberleaf Cedar Loft is a journal for the curious and the grounded — where herbal wisdom, slow living, and regenerative practices meet.</p>
+      <p style="opacity:0.8;">We believe in the power of hands-on knowledge, seasonal rhythms, and the beauty of imperfection. This is a space for essays, protocols, and recipes from the edge of the wild.</p>
+      <a href="#" class="btn-outline" style="margin-top:1.2rem;">Our manifesto →</a>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+
+  <!-- values / pillars -->
+  <div class="values-grid">
+    <div class="value-card">
+      <span class="emoji-big">🌱</span>
+      <h3>Regenerative</h3>
+      <p>We champion practices that restore soil, community, and spirit — from no-dig gardens to wild fermentation.</p>
+    </div>
+    <div class="value-card" style="border-radius: 20px 60px 20px 60px; background: #f5efe8;">
+      <span class="emoji-big">📖</span>
+      <h3>Story-driven</h3>
+      <p>Every piece is a narrative, woven with care. We value depth over speed, and nuance over noise.</p>
+    </div>
+    <div class="value-card" style="border-radius: 40px 20px 80px 20px;">
+      <span class="emoji-big">🧘</span>
+      <h3>Intentional</h3>
+      <p>From mobility routines to herbal infusions, we offer practical wisdom for a more present, embodied life.</p>
+    </div>
+  </div>
+
+  <!-- story / timeline -->
+  <div class="story-block">
+    <h2>Our roots</h2>
+    <p style="margin-bottom: 1.5rem;">Emberleaf Cedar Loft began as a small zine in 2018, and has grown into a global community of slow-living enthusiasts, gardeners, and fermenters.</p>
+    <div class="milestone">
+      <span class="year">2018</span>
+      <span class="desc">First print zine — “Wild tea & compost” — 200 copies hand-stapled.</span>
+    </div>
+    <div class="milestone">
+      <span class="year">2020</span>
+      <span class="desc">Launched the digital journal, expanding into soil science and herbalism.</span>
+    </div>
+    <div class="milestone">
+      <span class="year">2022</span>
+      <span class="desc">Published the “Regenerative Kitchen” series, with over 50k readers.</span>
+    </div>
+    <div class="milestone">
+      <span class="year">2026</span>
+      <span class="desc">Now a curated platform for essays, protocols, and community-led workshops.</span>
+    </div>
+  </div>
+
+  <!-- team -->
+  <h2 style="margin-top: 3rem;">The collective</h2>
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="avatar"></div>
+      <h4>Elara Moss</h4>
+      <div class="role">editor · herbalist</div>
+      <p style="font-size:0.9rem; opacity:0.7; margin-top:0.4rem;">Wildcrafting, soil, and the art of infusion.</p>
+    </div>
+    <div class="team-member" style="border-radius: 20px 60px 20px 60px;">
+      <div class="avatar" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="25" fill="%23b15e3c" opacity="0.25"/><circle cx="50" cy="85" r="35" fill="%23b15e3c" opacity="0.2"/></svg>');"></div>
+      <h4>Jonas K.</h4>
+      <div class="role">fermentation lead</div>
+      <p style="font-size:0.9rem; opacity:0.7; margin-top:0.4rem;">Koji, miso, and the poetry of controlled decay.</p>
+    </div>
+    <div class="team-member" style="border-radius: 40px 20px 80px 20px;">
+      <div class="avatar" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="25" fill="%23b15e3c" opacity="0.2"/><circle cx="50" cy="85" r="35" fill="%23b15e3c" opacity="0.25"/></svg>');"></div>
+      <h4>Maya Chen</h4>
+      <div class="role">mobility & fitness</div>
+      <p style="font-size:0.9rem; opacity:0.7; margin-top:0.4rem;">Slow strength, joint health, and mindful movement.</p>
+    </div>
+  </div>
+
+  <!-- additional callout -->
+  <div style="background: #2c2b28; color: #faf7f2; padding: 2rem 2.8rem; border-radius: 120px 20px 120px 20px; margin: 2.5rem 0;">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center;">
+      <div><span style="font-size: 2rem; margin-right: 0.8rem;">✧</span> <strong>Join the community</strong> — 12k+ readers</div>
+      <a href="#" style="border: 1px solid #faf7f2; color: #faf7f2; padding: 0.4rem 2rem; border-radius: 60px; text-decoration: none;">Subscribe</a>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="col">
+      <h4>Emberleaf Cedar Loft</h4>
+      <p style="opacity:0.7; font-size:0.85rem; line-height:1.5;">A journal for the grounded life. Stories, protocols, and recipes from the edge of the wild.</p>
+      <p style="margin-top:0.8rem; opacity:0.4;">© 2026 · handcrafted</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-small">
+      Emberleaf Cedar Loft · all rights reserved · crafted with intention
+    </div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

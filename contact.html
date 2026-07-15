@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emberleaf Cedar Loft · contact</title>
+  <!-- fonts: Work Sans + Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (handcrafted minimal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2c2b28;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    /* ----- brand identity ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      background: #b15e3c;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 8px 16px -6px rgba(176, 94, 60, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-symbol {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .logo-text {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #2c2b28;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #b15e3c;
+      font-style: italic;
+    }
+
+    /* ----- typography ----- */
+    h1, h2, h3 {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 2rem 0 0.8rem;
+    }
+
+    /* ----- navigation (floating underline) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b15e3c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b15e3c;
+    }
+
+    /* ----- contact hero (storytelling layout) ----- */
+    .contact-hero {
+      background: #f5efe8;
+      padding: 3rem 3rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      margin: 3rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 18px 30px -18px rgba(44, 43, 40, 0.10);
+    }
+
+    .contact-hero .content h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-hero .content .subhead {
+      font-size: 1.15rem;
+      opacity: 0.8;
+      margin: 0.5rem 0 0.8rem;
+      font-weight: 300;
+    }
+
+    .contact-hero .hero-image {
+      background: #d6c9ba;
+      border-radius: 60px 20px 60px 20px;
+      min-height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="%23b15e3c" opacity="0.15"/><path d="M80 120 Q160 40 260 90 Q330 140 380 80 L380 210 L80 210 Z" fill="%23b15e3c" opacity="0.2"/><circle cx="120" cy="70" r="35" fill="%23b15e3c" opacity="0.2"/><circle cx="300" cy="50" r="40" fill="%23b15e3c" opacity="0.12"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ----- contact grid: form + info ----- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2.8rem;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 2.4rem 2.4rem 2.8rem;
+      border-radius: 60px 10px 60px 10px;
+      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.06);
+      border: 1px solid #f0eae3;
+    }
+
+    .contact-form h2 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .contact-form label {
+      font-weight: 500;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      display: block;
+      margin: 1.2rem 0 0.3rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e3dbd1;
+      border-radius: 40px;
+      font-family: 'Work Sans', sans-serif;
+      font-size: 0.95rem;
+      background: #fcf9f5;
+      transition: 0.2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #b15e3c;
+      background: white;
+      box-shadow: 0 0 0 4px #b15e3c18;
+    }
+
+    .contact-form textarea {
+      border-radius: 30px;
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background: #2c2b28;
+      color: #faf7f2;
+      border: none;
+      padding: 0.8rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.8rem;
+      font-family: 'Work Sans', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-submit:hover {
+      background: #b15e3c;
+      transform: scale(1.02);
+      box-shadow: 0 12px 20px -10px #b15e3c50;
+    }
+
+    /* contact info cards */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .info-card {
+      background: #f5efe8;
+      padding: 1.8rem 1.8rem 2rem;
+      border-radius: 50px 10px 50px 10px;
+      border: 1px solid #e9dfd4;
+      transition: 0.2s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: #b15e3c40;
+      box-shadow: 0 12px 22px -12px rgba(176, 94, 60, 0.15);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-card p {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    .info-card .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .info-card .social-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      font-weight: 500;
+      border-bottom: 1px dotted #b15e3c60;
+      transition: 0.15s;
+    }
+
+    .info-card .social-links a:hover {
+      color: #b15e3c;
+      border-bottom-color: #b15e3c;
+    }
+
+    /* small decorative inline */
+    .inline-icon {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #b15e3c;
+      border-radius: 30% 70% 40% 60%;
+      margin-right: 8px;
+    }
+
+    /* footer (unique) */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 2px solid #e3dbd1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer .col h4 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #b15e3c;
+    }
+
+    .footer .col a {
+      display: block;
+      text-decoration: none;
+      color: #2c2b28;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+      transition: 0.15s;
+    }
+    .footer .col a:hover {
+      opacity: 1;
+      color: #b15e3c;
+    }
+
+    .footer-small {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #e3dbd1;
+      padding-top: 1.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .contact-hero {
+        grid-template-columns: 1fr;
+        border-radius: 50px 10px 50px 10px;
+        padding: 1.8rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-bar { flex-direction: column; gap: 0.8rem; align-items: start; }
+      .nav-links { gap: 1.2rem; font-size: 0.8rem; }
+      .footer { grid-template-columns: 1fr; }
+      .contact-hero .content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <a href="#" class="brand">
+      <span class="logo-symbol"></span>
+      <span class="logo-text">Emberleaf<span>·cedar</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="disclamier.html">Disclaimer</a></li>
+    </ul>
+  </nav>
+
+  <!-- contact hero -->
+  <div class="contact-hero">
+    <div class="content">
+      <span style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; background:#b15e3c; color:#faf7f2; padding:0.2rem 1.2rem; border-radius:40px; display:inline-block; margin-bottom:0.8rem;">📬 connect</span>
+      <h1>Let’s talk</h1>
+      <p class="subhead">We’d love to hear from you — whether it’s a question, a story, or a quiet hello.</p>
+      <p style="opacity:0.6; font-size:0.9rem; margin-top:0.6rem;">✧ replies within 48 hours</p>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+
+  <!-- contact grid: form + info -->
+  <div class="contact-grid">
+    <!-- form -->
+    <div class="contact-form">
+      <h2>Send a message</h2>
+      <p style="opacity:0.7; margin-bottom:1.6rem;">All fields are optional, but we’d love to know who we’re writing to.</p>
+      <form>
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Elara Moss" />
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="A question, or a thought…" />
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Write your message here…"></textarea>
+
+        <button type="submit" class="btn-submit">Send →</button>
+        <p style="font-size:0.75rem; opacity:0.5; margin-top:1rem;">We never share your data. Unsubscribe anytime.</p>
+      </form>
+    </div>
+
+    <!-- info cards -->
+    <div class="contact-info">
+      <div class="info-card">
+        <h3>📍 Emberleaf Loft</h3>
+        <p>42 Cedar Lane, Wychwood Valley<br />CV6 8FH, United Kingdom</p>
+        <p style="margin-top:0.3rem; opacity:0.6;">By appointment only — we’re often in the garden.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>📬 Direct email</h3>
+        <p><a href="mailto:hello@emberleafcedar.com" style="color:#2c2b28; text-decoration:none; border-bottom:1px dotted #b15e3c60;">hello@emberleafcedar.com</a></p>
+        <p style="font-size:0.85rem; opacity:0.6; margin-top:0.2rem;">For press, partnerships, or just to say hi.</p>
+      </div>
+
+      <div class="info-card" style="background:#2c2b28; color:#faf7f2; border-color:#3d3a36;">
+        <h3 style="color:#faf7f2;">🌱 Find us online</h3>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Substack</a>
+          <a href="#">Pinterest</a>
+          <a href="#">YouTube</a>
+        </div>
+        <p style="color:#faf7f2; opacity:0.6; margin-top:0.8rem; font-size:0.8rem;">We post weekly musings and seasonal recipes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- extra touch: mini FAQ / response time -->
+  <div style="background:#fcf9f5; padding:1.6rem 2rem; border-radius:100px 20px 100px 20px; margin:2rem 0 2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+    <div><span class="inline-icon"></span> <strong>Response time:</strong> usually within 24–48 hours</div>
+    <div><span class="inline-icon"></span> <strong>Preferred contact:</strong> email or the form above</div>
+    <div><span class="inline-icon"></span> <strong>No calls, please</strong> — we’re a quiet bunch</div>
+  </div>
+
+  <!-- footer (matching the journal) -->
+  <footer class="footer">
+    <div class="col">
+      <h4>Emberleaf Cedar Loft</h4>
+      <p style="opacity:0.7; font-size:0.85rem; line-height:1.5;">A journal for the grounded life. Stories, protocols, and recipes from the edge of the wild.</p>
+      <p style="margin-top:0.8rem; opacity:0.4;">© 2026 · handcrafted</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-small">
+      Emberleaf Cedar Loft · all rights reserved · crafted with intention
+    </div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

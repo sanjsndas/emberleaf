@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emberleaf Cedar Loft · journal</title>
+  <!-- font: work sans + crimson text (premium serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (handcrafted minimal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2c2b28;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    /* ----- brand identity / logo concept ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      background: #b15e3c;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 8px 16px -6px rgba(176, 94, 60, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-symbol {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .logo-text {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #2c2b28;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #b15e3c;
+      font-style: italic;
+    }
+
+    /* ----- typography (premium) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.2rem 0 1rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      margin: 1.8rem 0 0.8rem;
+    }
+
+    /* ----- navigation (unique floating + underline) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b15e3c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b15e3c;
+    }
+
+    /* ----- homepage architecture (storytelling layout) ----- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8rem 2rem;
+      margin: 3.5rem 0 4rem;
+    }
+
+    .story-feature {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      background: #f5efe8;
+      padding: 2.8rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: 0 18px 30px -18px rgba(44, 43, 40, 0.12);
+    }
+
+    .story-feature .content {
+      align-self: center;
+    }
+
+    .story-feature .content .category-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: #b15e3c;
+      color: #faf7f2;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 0.8rem;
+    }
+
+    .story-feature h2 {
+      font-size: 2.8rem;
+      margin: 0.2rem 0 0.8rem;
+    }
+
+    .story-feature .meta {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn-outline {
+      border: 1px solid #2c2b28;
+      background: transparent;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: default;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .btn-outline:hover {
+      background: #2c2b28;
+      color: #faf7f2;
+    }
+
+    .story-feature .hero-image {
+      background: #d6c9ba;
+      border-radius: 60px 20px 60px 20px;
+      min-height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="%23b15e3c" opacity="0.2"/><path d="M120 180 Q180 100 260 150 Q320 190 380 130 L380 280 L120 280 Z" fill="%23b15e3c" opacity="0.3"/><circle cx="90" cy="70" r="30" fill="%23b15e3c" opacity="0.2"/><circle cx="330" cy="60" r="45" fill="%23b15e3c" opacity="0.15"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* article cards (varied) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0 4rem;
+    }
+
+    .card-item {
+      background: white;
+      padding: 1.8rem 1.8rem 2.2rem;
+      border-radius: 50px 10px 50px 10px;
+      box-shadow: 0 10px 24px -12px rgba(0,0,0,0.08);
+      transition: all 0.25s;
+      border: 1px solid #f0eae3;
+    }
+
+    .card-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 40px -18px rgba(176, 94, 60, 0.2);
+      border-color: #b15e3c30;
+    }
+
+    .card-item .card-cat {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #b15e3c;
+      font-weight: 600;
+      border-left: 4px solid #b15e3c;
+      padding-left: 0.8rem;
+    }
+
+    .card-item h3 {
+      font-size: 1.5rem;
+      margin: 0.8rem 0 0.4rem;
+    }
+
+    .card-item .excerpt {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: 1.4rem;
+    }
+
+    .card-item .read-link {
+      font-weight: 500;
+      color: #b15e3c;
+      text-decoration: none;
+      border-bottom: 1px dotted #b15e3c60;
+    }
+
+    /* split card (different style) */
+    .split-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #2c2b28;
+      color: #faf7f2;
+      border-radius: 120px 20px 120px 20px;
+      margin: 3rem 0 4rem;
+      overflow: hidden;
+    }
+
+    .split-card .text-side {
+      padding: 3rem 2.8rem;
+      align-self: center;
+    }
+
+    .split-card .text-side h2 {
+      color: #faf7f2;
+      margin-top: 0;
+    }
+
+    .split-card .text-side .btn-light {
+      border: 1px solid #faf7f2;
+      color: #faf7f2;
+      background: transparent;
+      padding: 0.6rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-weight: 400;
+    }
+
+    .split-card .image-side {
+      background: #b15e3c;
+      min-height: 220px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><circle cx="200" cy="140" r="90" fill="%23d6c9ba" opacity="0.2"/><rect x="100" y="190" width="200" height="60" fill="%23faf7f2" opacity="0.1"/></svg>');
+      background-size: cover;
+      background-blend-mode: overlay;
+    }
+
+    /* knowledge table + longform */
+    .longform {
+      background: #f5efe8;
+      padding: 2.5rem 3rem;
+      border-radius: 90px 20px 90px 20px;
+      margin: 3.5rem 0;
+    }
+
+    .longform h2 {
+      margin-top: 0;
+    }
+
+    .longform table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.8rem 0;
+      font-size: 0.95rem;
+    }
+
+    .longform td, .longform th {
+      padding: 0.8rem 0.5rem;
+      border-bottom: 1px solid #d6c9ba;
+      text-align: left;
+    }
+
+    .longform th {
+      font-weight: 600;
+      color: #b15e3c;
+    }
+
+    /* faq accordion (minimal) */
+    .faq-item {
+      border-bottom: 1px solid #ddd6cd;
+      padding: 1.4rem 0;
+    }
+    .faq-item strong {
+      font-weight: 600;
+      display: block;
+      font-size: 1.1rem;
+    }
+    .faq-item p {
+      margin-top: 0.4rem;
+      opacity: 0.8;
+    }
+
+    /* footer - handcrafted */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 2px solid #e3dbd1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer .col h4 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #b15e3c;
+    }
+
+    .footer .col a {
+      display: block;
+      text-decoration: none;
+      color: #2c2b28;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+      transition: 0.15s;
+    }
+    .footer .col a:hover {
+      opacity: 1;
+      color: #b15e3c;
+    }
+
+    .footer-small {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #e3dbd1;
+      padding-top: 1.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .story-feature {
+        grid-template-columns: 1fr;
+        border-radius: 50px 10px 50px 10px;
+        padding: 1.8rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .split-card {
+        grid-template-columns: 1fr;
+        border-radius: 60px 10px 60px 10px;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-bar { flex-direction: column; gap: 0.8rem; align-items: start; }
+      .nav-links { gap: 1.2rem; font-size: 0.8rem; }
+      .story-grid { grid-template-columns: 1fr; }
+      .card-grid { grid-template-columns: 1fr; }
+      .footer { grid-template-columns: 1fr; }
+      .longform { padding: 1.5rem; }
+    }
+
+    /* extras: different spacing, backgrounds, shadows */
+    .section-alt {
+      background: #fcf9f5;
+      padding: 2rem 1.8rem;
+      border-radius: 30px 80px 30px 80px;
+      margin: 3rem 0;
+    }
+
+    .inline-icon {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #b15e3c;
+      border-radius: 30% 70% 40% 60%;
+      margin-right: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <a href="#" class="brand">
+      <span class="logo-symbol"></span>
+      <span class="logo-text">Emberleaf<span>·cedar</span></span>
+    </a>
+    <div class="nav-links">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- homepage architecture: story + split + knowledge -->
+
+  <!-- story feature (hero + editorial) -->
+  <div class="story-grid">
+    <div class="story-feature">
+      <div class="content">
+        <span class="category-tag">🌿 herbal wisdom</span>
+        <h2>Infusions & Intentions</h2>
+        <div class="meta"><span>by Elara Moss</span> <span>·</span> <span>7 min read</span></div>
+        <p style="font-size:1.1rem; opacity:0.9;">The ritual of steeping goes beyond tea. We explore how herbs, water, and patience create a daily practice of presence.</p>
+        <a href="#" class="btn-outline" style="margin-top:0.8rem;">read the essay</a>
+      </div>
+      <div class="hero-image"></div>
+    </div>
+  </div>
+
+  <!-- card grid (3 varied cards) -->
+  <div class="card-grid">
+    <div class="card-item">
+      <div class="card-cat">🌱 gardening · step-by-step</div>
+      <h3>No‑dig beds: a 5‑season study</h3>
+      <p class="excerpt">We tracked soil health, yield, and weed pressure across five years. The results may shift your practice.</p>
+      <a href="#" class="read-link">continue reading →</a>
+    </div>
+    <div class="card-item" style="border-radius: 20px 60px 20px 60px; background: #f5efe8;">
+      <div class="card-cat">🍳 recipes · fermentation</div>
+      <h3>Wild ferments: koji & miso</h3>
+      <p class="excerpt">Depth of flavor from a single grain. A masterclass in controlled decay and umami.</p>
+      <a href="#" class="read-link">explore →</a>
+    </div>
+    <div class="card-item" style="border-radius: 40px 20px 80px 20px; box-shadow: 0 16px 28px -14px #b15e3c30;">
+      <div class="card-cat">🧘 fitness · mobility</div>
+      <h3>Slow strength: isometric routine</h3>
+      <p class="excerpt">No equipment, 20 minutes. Build tendon resilience and neural control for longevity.</p>
+      <a href="#" class="read-link">get the guide →</a>
+    </div>
+  </div>
+
+  <!-- split card (design language) -->
+  <div class="split-card">
+    <div class="text-side">
+      <span style="font-size:0.7rem; letter-spacing:0.12em; opacity:0.6;">featured · pet care</span>
+      <h2>Elder dog wellness</h2>
+      <p style="opacity:0.8; margin: 0.6rem 0 1.4rem;">From joint support to cognitive health, a compassionate protocol for our aging companions.</p>
+      <a href="#" class="btn-light">read the protocol</a>
+    </div>
+    <div class="image-side"></div>
+  </div>
+
+  <!-- longform knowledge hub (authority content) -->
+  <div class="longform">
+    <h2>🌾 The art of soil regeneration</h2>
+    <p style="font-size:1.05rem;">Healthy soil is the foundation of resilient gardens. We break down the science and practice of building humus-rich earth.</p>
+    <h3>Key indicators & what they mean</h3>
+    <table>
+      <tr><th>Indicator</th><th>Ideal range</th><th>Action</th></tr>
+      <tr><td>Soil organic matter</td><td>5–8%</td><td>Add compost & cover crops</td></tr>
+      <tr><td>Earthworm count</td><td>10+ per sq ft</td><td>Reduce tillage, mulch</td></tr>
+      <tr><td>Water infiltration</td><td>≥ 2”/hour</td><td>Improve structure with gypsum</td></tr>
+    </table>
+    <h3>Step‑by‑step: building a compost pile</h3>
+    <ul style="margin: 0.6rem 0 0 1.4rem; opacity:0.9;">
+      <li>Layer green (nitrogen) and brown (carbon) materials 3:1</li>
+      <li>Maintain moisture like a wrung‑out sponge</li>
+      <li>Turn every 5 days for 3 weeks</li>
+      <li>Mature compost is dark, crumbly, and smells like earth</li>
+    </ul>
+    <div style="margin: 1.8rem 0 0.4rem; background: #e9dfd4; padding: 1rem 1.6rem; border-radius: 60px 10px 60px 10px;">
+      <p style="font-weight:500;">💡 Expert tip: "The best compost is diverse — use leaves, grass, vegetable scraps, and even seaweed if available." — Dr. Amara T.</p>
+    </div>
+    <h3>Common mistakes</h3>
+    <ul style="margin-left:1.4rem; opacity:0.9;">
+      <li>Overwatering — leads to anaerobic conditions</li>
+      <li>Too much nitrogen — smells like ammonia</li>
+      <li>Ignoring particle size — chop materials for faster breakdown</li>
+    </ul>
+    <!-- FAQ (mini) -->
+    <div style="margin-top:2rem;">
+      <div class="faq-item"><strong>❓ How often should I test soil?</strong><p>Every 2 years for established gardens, annually for new beds.</p></div>
+      <div class="faq-item"><strong>❓ Can I compost in winter?</strong><p>Yes — insulate the pile with straw or tarp to retain heat.</p></div>
+    </div>
+    <p style="margin-top:1.2rem; font-style:italic; opacity:0.7;">— 2,400 words of evidence‑based guidance</p>
+  </div>
+
+  <!-- additional section (different spacing & background) -->
+  <div class="section-alt">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+      <div style="flex:1; min-width:160px;"><span class="inline-icon"></span> <strong>Categories:</strong> Gardening · Recipes · Fitness · Pet · Health · Travel · Tech</div>
+      <div style="flex:1; min-width:140px;"><span class="inline-icon"></span> <strong>Editors’ pick:</strong> “The slow kitchen”</div>
+      <div style="flex:1; min-width:120px;"><span class="inline-icon"></span> <strong>New:</strong> Herbal apothecary series</div>
+    </div>
+  </div>
+
+  <!-- footer (unique) -->
+  <footer class="footer">
+    <div class="col">
+      <h4>Emberleaf Cedar Loft</h4>
+      <p style="opacity:0.7; font-size:0.85rem; line-height:1.5;">A journal for the grounded life. Stories, protocols, and recipes from the edge of the wild.</p>
+      <p style="margin-top:0.8rem; opacity:0.4;">© 2026 · handcrafted</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-small">
+      Emberleaf Cedar Loft · all rights reserved · crafted with intention
+    </div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

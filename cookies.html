@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emberleaf Cedar Loft · Cookies Policy</title>
+  <!-- fonts: Work Sans + Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (handcrafted minimal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2c2b28;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    /* ----- brand identity ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      background: #b15e3c;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 8px 16px -6px rgba(176, 94, 60, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-symbol {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .logo-text {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #2c2b28;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #b15e3c;
+      font-style: italic;
+    }
+
+    /* ----- typography ----- */
+    h1, h2, h3 {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 2rem 0 0.8rem;
+    }
+
+    /* ----- navigation (floating underline) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b15e3c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b15e3c;
+    }
+
+    /* ----- privacy hero (storytelling layout) reused for cookies ----- */
+    .privacy-hero {
+      background: #f5efe8;
+      padding: 3rem 3rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      margin: 3rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 18px 30px -18px rgba(44, 43, 40, 0.10);
+    }
+
+    .privacy-hero .content h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .privacy-hero .content .subhead {
+      font-size: 1.15rem;
+      opacity: 0.8;
+      margin: 0.5rem 0 0.8rem;
+      font-weight: 300;
+    }
+
+    .privacy-hero .hero-image {
+      background: #d6c9ba;
+      border-radius: 60px 20px 60px 20px;
+      min-height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="%23b15e3c" opacity="0.15"/><circle cx="120" cy="100" r="60" fill="%23b15e3c" opacity="0.18"/><circle cx="300" cy="140" r="40" fill="%23b15e3c" opacity="0.12"/><path d="M160 70 L200 40 L240 70 L220 120 L180 120 Z" fill="%23b15e3c" opacity="0.15"/><path d="M60 180 L120 140 L180 180 L150 220 L90 220 Z" fill="%23b15e3c" opacity="0.1"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ----- cookies content (clean, readable) ----- */
+    .privacy-content {
+      background: white;
+      padding: 2.8rem 3rem;
+      border-radius: 60px 10px 60px 10px;
+      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.06);
+      border: 1px solid #f0eae3;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .privacy-content p {
+      margin: 1.2rem 0;
+      opacity: 0.85;
+    }
+
+    .privacy-content h2 {
+      margin: 2.2rem 0 0.4rem;
+      font-size: 2rem;
+    }
+
+    .privacy-content h3 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      margin: 1.6rem 0 0.2rem;
+      color: #b15e3c;
+    }
+
+    .privacy-content ul {
+      margin: 0.8rem 0 1.2rem 1.8rem;
+      opacity: 0.85;
+    }
+
+    .privacy-content li {
+      margin-bottom: 0.3rem;
+    }
+
+    .privacy-content .highlight-box {
+      background: #f5efe8;
+      padding: 1.6rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 2rem 0;
+      border-left: 4px solid #b15e3c;
+    }
+
+    .privacy-content .highlight-box p {
+      margin: 0.3rem 0;
+      opacity: 0.9;
+    }
+
+    .privacy-content .highlight-box strong {
+      color: #b15e3c;
+    }
+
+    /* small decorative inline */
+    .inline-icon {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #b15e3c;
+      border-radius: 30% 70% 40% 60%;
+      margin-right: 8px;
+    }
+
+    /* footer (unique) */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 2px solid #e3dbd1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer .col h4 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #b15e3c;
+    }
+
+    .footer .col a {
+      display: block;
+      text-decoration: none;
+      color: #2c2b28;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+      transition: 0.15s;
+    }
+    .footer .col a:hover {
+      opacity: 1;
+      color: #b15e3c;
+    }
+
+    .footer-small {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #e3dbd1;
+      padding-top: 1.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .privacy-hero {
+        grid-template-columns: 1fr;
+        border-radius: 50px 10px 50px 10px;
+        padding: 1.8rem;
+      }
+      .privacy-content {
+        padding: 1.8rem;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-bar { flex-direction: column; gap: 0.8rem; align-items: start; }
+      .nav-links { gap: 1.2rem; font-size: 0.8rem; }
+      .footer { grid-template-columns: 1fr; }
+      .privacy-hero .content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <a href="#" class="brand">
+      <span class="logo-symbol"></span>
+      <span class="logo-text">Emberleaf<span>·cedar</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html" style="color:#b15e3c;">Cookies Policy</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="disclamier.html">Disclaimer</a></li>
+    </ul>
+  </nav>
+
+  <!-- cookies hero -->
+  <div class="privacy-hero">
+    <div class="content">
+      <span style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; background:#b15e3c; color:#faf7f2; padding:0.2rem 1.2rem; border-radius:40px; display:inline-block; margin-bottom:0.8rem;">🍪 your cookies</span>
+      <h1>Cookies Policy</h1>
+      <p class="subhead">Simple, transparent, and minimal — just the way we like it.</p>
+      <p style="opacity:0.6; font-size:0.9rem; margin-top:0.6rem;">✧ last updated: 13 July 2026</p>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+
+  <!-- cookies policy content -->
+  <div class="privacy-content">
+    <p><strong>Emberleaf Cedar Loft</strong> uses cookies sparingly. We believe in a web that respects your privacy, so we only use what’s necessary to keep the journal running smoothly and to remember your preferences. No tracking, no selling, no hidden agendas.</p>
+
+    <div class="highlight-box">
+      <p><strong>🌿 In a nutshell:</strong> We use only essential and functional cookies. We do not use targeting or advertising cookies. Your visit is your own.</p>
+    </div>
+
+    <h2>1. What are cookies?</h2>
+    <p>Cookies are tiny text files stored on your device when you visit a website. They help the site remember your actions and preferences (such as language or font size) so you don’t have to re-enter them every time you visit.</p>
+
+    <h2>2. How we use cookies</h2>
+    <p>At Emberleaf Cedar Loft, we use cookies only for:</p>
+    <ul>
+      <li><strong>Essential functionality:</strong> to keep the site secure and working properly.</li>
+      <li><strong>Preferences:</strong> to remember your cookie consent choice and any display settings.</li>
+      <li><strong>Analytics (privacy-first):</strong> we use a simple, self-hosted analytics tool that anonymizes IP addresses. This helps us understand which articles resonate most, without tracking individuals.</li>
+    </ul>
+    <p>We do <strong>not</strong> use cookies for advertising, retargeting, or sharing data with third parties.</p>
+
+    <h2>3. Types of cookies we use</h2>
+    <ul>
+      <li><strong>Strictly necessary cookies:</strong> These are essential for the website to function. They include session cookies and security cookies.</li>
+      <li><strong>Preference cookies:</strong> These remember your settings, like the cookie banner dismissal or language preference.</li>
+      <li><strong>Analytics cookies (anonymized):</strong> We use a lightweight, privacy-friendly analytics tool that does not use persistent identifiers. We never track you across other sites.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <p><strong>📋 Your control:</strong> You can manage or delete cookies at any time via your browser settings. Most browsers allow you to block or delete all cookies, but please note that some parts of the site may not function as intended without essential cookies.</p>
+    </div>
+
+    <h2>4. Third-party cookies</h2>
+    <p>We do not use third-party cookies for advertising or tracking. We embed no social media widgets, no ad networks, and no external tracking scripts. Our newsletter signup uses a reputable email platform, but that service does not drop cookies on our site — we handle the subscription via a simple, server-side form.</p>
+
+    <h2>5. Your consent</h2>
+    <p>By using Emberleaf Cedar Loft, you agree to our use of essential and preference cookies. For analytics, we ask for your consent via a small banner when you first visit. You can withdraw your consent at any time by clearing your browser cookies or adjusting your settings.</p>
+
+    <h2>6. Changes to this policy</h2>
+    <p>We may update this Cookies Policy occasionally to reflect changes in technology or legal requirements. Any updates will be posted here with a revised date. If we make significant changes, we’ll notify you via email or a notice on the site.</p>
+
+    <div class="highlight-box" style="background: #2c2b28; color:#faf7f2; border-left-color: #b15e3c;">
+      <p style="color:#faf7f2; opacity:0.9;"><strong style="color:#b15e3c;">✧ A final note:</strong> We treat your privacy like we treat our mornings — quiet, intentional, and free of clutter. If you have any questions about our cookies, just drop us a line at <strong style="color:#faf7f2;">hello@emberleafcedar.com</strong>.</p>
+    </div>
+  </div>
+
+  <!-- extra touch: mini trust signals -->
+  <div style="background:#fcf9f5; padding:1.6rem 2rem; border-radius:100px 20px 100px 20px; margin:2rem 0 2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+    <div><span class="inline-icon"></span> <strong>No tracking</strong> · we don't follow you</div>
+    <div><span class="inline-icon"></span> <strong>Essential only</strong> · minimal cookies</div>
+    <div><span class="inline-icon"></span> <strong>Respectful</strong> · your data, your rules</div>
+  </div>
+
+  <!-- footer (matching the journal) -->
+  <footer class="footer">
+    <div class="col">
+      <h4>Emberleaf Cedar Loft</h4>
+      <p style="opacity:0.7; font-size:0.85rem; line-height:1.5;">A journal for the grounded life. Stories, protocols, and recipes from the edge of the wild.</p>
+      <p style="margin-top:0.8rem; opacity:0.4;">© 2026 · handcrafted</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Editorial Policy</a>
+      <a href="#">Disclaimer</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-small">
+      Emberleaf Cedar Loft · all rights reserved · crafted with intention
+    </div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

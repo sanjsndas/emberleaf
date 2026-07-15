@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emberleaf Cedar Loft · Disclaimer</title>
+  <!-- fonts: Work Sans + Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (handcrafted minimal) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f2;
+      color: #2c2b28;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    /* ----- brand identity ----- */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #2c2b28;
+    }
+
+    .logo-symbol {
+      width: 40px;
+      height: 40px;
+      background: #b15e3c;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 8px 16px -6px rgba(176, 94, 60, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .logo-symbol {
+      transform: rotate(8deg) scale(1.02);
+    }
+
+    .logo-text {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      font-size: 1.8rem;
+      letter-spacing: -0.02em;
+      color: #2c2b28;
+      line-height: 1;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      color: #b15e3c;
+      font-style: italic;
+    }
+
+    /* ----- typography ----- */
+    h1, h2, h3 {
+      font-family: 'Crimson Text', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 2rem 0 0.8rem;
+    }
+
+    /* ----- navigation (floating underline) ----- */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid rgba(44, 43, 40, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2b28;
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #b15e3c;
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #b15e3c;
+    }
+
+    /* ----- privacy hero (storytelling layout) reused for disclaimer ----- */
+    .privacy-hero {
+      background: #f5efe8;
+      padding: 3rem 3rem 2.8rem;
+      border-radius: 80px 20px 80px 20px;
+      margin: 3rem 0 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: 0 18px 30px -18px rgba(44, 43, 40, 0.10);
+    }
+
+    .privacy-hero .content h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .privacy-hero .content .subhead {
+      font-size: 1.15rem;
+      opacity: 0.8;
+      margin: 0.5rem 0 0.8rem;
+      font-weight: 300;
+    }
+
+    .privacy-hero .hero-image {
+      background: #d6c9ba;
+      border-radius: 60px 20px 60px 20px;
+      min-height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><rect width="400" height="250" fill="%23b15e3c" opacity="0.15"/><circle cx="120" cy="100" r="60" fill="%23b15e3c" opacity="0.18"/><circle cx="300" cy="140" r="40" fill="%23b15e3c" opacity="0.12"/><path d="M160 70 L200 40 L240 70 L220 120 L180 120 Z" fill="%23b15e3c" opacity="0.15"/><path d="M60 180 L120 140 L180 180 L150 220 L90 220 Z" fill="%23b15e3c" opacity="0.1"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ----- privacy content (clean, readable) ----- */
+    .privacy-content {
+      background: white;
+      padding: 2.8rem 3rem;
+      border-radius: 60px 10px 60px 10px;
+      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.06);
+      border: 1px solid #f0eae3;
+      margin: 2.5rem 0 3.5rem;
+    }
+
+    .privacy-content p {
+      margin: 1.2rem 0;
+      opacity: 0.85;
+    }
+
+    .privacy-content h2 {
+      margin: 2.2rem 0 0.4rem;
+      font-size: 2rem;
+    }
+
+    .privacy-content h3 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.02em;
+      margin: 1.6rem 0 0.2rem;
+      color: #b15e3c;
+    }
+
+    .privacy-content ul {
+      margin: 0.8rem 0 1.2rem 1.8rem;
+      opacity: 0.85;
+    }
+
+    .privacy-content li {
+      margin-bottom: 0.3rem;
+    }
+
+    .privacy-content .highlight-box {
+      background: #f5efe8;
+      padding: 1.6rem 2rem;
+      border-radius: 40px 8px 40px 8px;
+      margin: 2rem 0;
+      border-left: 4px solid #b15e3c;
+    }
+
+    .privacy-content .highlight-box p {
+      margin: 0.3rem 0;
+      opacity: 0.9;
+    }
+
+    .privacy-content .highlight-box strong {
+      color: #b15e3c;
+    }
+
+    /* small decorative inline */
+    .inline-icon {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #b15e3c;
+      border-radius: 30% 70% 40% 60%;
+      margin-right: 8px;
+    }
+
+    /* footer (unique) */
+    .footer {
+      margin-top: 4rem;
+      padding: 2.8rem 0 1.8rem;
+      border-top: 2px solid #e3dbd1;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+
+    .footer .col h4 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: #b15e3c;
+    }
+
+    .footer .col a {
+      display: block;
+      text-decoration: none;
+      color: #2c2b28;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+      transition: 0.15s;
+    }
+    .footer .col a:hover {
+      opacity: 1;
+      color: #b15e3c;
+    }
+
+    .footer-small {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 1px solid #e3dbd1;
+      padding-top: 1.8rem;
+      opacity: 0.5;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .privacy-hero {
+        grid-template-columns: 1fr;
+        border-radius: 50px 10px 50px 10px;
+        padding: 1.8rem;
+      }
+      .privacy-content {
+        padding: 1.8rem;
+      }
+      .footer {
+        grid-template-columns: 1fr 1fr;
+      }
+      h1 { font-size: 2.6rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-bar { flex-direction: column; gap: 0.8rem; align-items: start; }
+      .nav-links { gap: 1.2rem; font-size: 0.8rem; }
+      .footer { grid-template-columns: 1fr; }
+      .privacy-hero .content h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation -->
+  <nav class="nav-bar">
+    <a href="#" class="brand">
+      <span class="logo-symbol"></span>
+      <span class="logo-text">Emberleaf<span>·cedar</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="disclaimer.html" style="color:#b15e3c;">Disclaimer</a></li>
+    </ul>
+  </nav>
+
+  <!-- disclaimer hero -->
+  <div class="privacy-hero">
+    <div class="content">
+      <span style="font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; background:#b15e3c; color:#faf7f2; padding:0.2rem 1.2rem; border-radius:40px; display:inline-block; margin-bottom:0.8rem;">⚖️ clarity first</span>
+      <h1>Disclaimer</h1>
+      <p class="subhead">Honest, thoughtful, and built on trust — the fine print, simply said.</p>
+      <p style="opacity:0.6; font-size:0.9rem; margin-top:0.6rem;">✧ last updated: 13 July 2026</p>
+    </div>
+    <div class="hero-image"></div>
+  </div>
+
+  <!-- disclaimer content -->
+  <div class="privacy-content">
+    <p><strong>Emberleaf Cedar Loft</strong> is a personal journal and creative space. The information shared here is for general informational and entertainment purposes only. We believe in honesty, so we want you to know exactly what to expect.</p>
+
+    <div class="highlight-box">
+      <p><strong>🌿 In a nutshell:</strong> We are not experts, doctors, or lawyers. Our content reflects personal experiences and observations — not professional advice. Always consult a qualified professional for specific concerns.</p>
+    </div>
+
+    <h2>1. General information</h2>
+    <p>All content on Emberleaf Cedar Loft is published in good faith and for general informational purposes only. We make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, or availability of any information, products, or services mentioned.</p>
+
+    <h2>2. Not professional advice</h2>
+    <p>Content on this site is not intended to replace professional advice. This includes, but is not limited to, medical, legal, financial, or psychological advice. Always seek the guidance of a qualified professional with any questions you may have regarding a specific topic.</p>
+
+    <h2>3. External links</h2>
+    <p>We may link to external websites for your convenience. However, we have no control over the content, accuracy, or practices of these sites. Linking to an external site does not constitute an endorsement — we encourage you to review their privacy policies and terms independently.</p>
+
+    <h2>4. Personal responsibility</h2>
+    <p>Your use of this site and its content is at your own risk. We are not liable for any loss or damage arising from your reliance on any information provided here. We encourage critical thinking and personal judgment.</p>
+
+    <div class="highlight-box">
+      <p><strong>📋 Respect &amp; integrity:</strong> We are committed to transparency. If you ever feel that something we've published is inaccurate or misleading, please reach out — we welcome thoughtful dialogue.</p>
+    </div>
+
+    <h2>5. Affiliate &amp; advertising disclosure</h2>
+    <p>At present, Emberleaf Cedar Loft does not participate in affiliate marketing or display third-party advertisements. If we ever decide to do so, we will clearly disclose any partnerships. Our priority is to maintain a clutter-free, trustworthy space.</p>
+
+    <h2>6. Testimonials &amp; user content</h2>
+    <p>Any testimonials or user-generated content shared on our site reflect the experiences of individuals and are not necessarily representative of all users. We do not guarantee similar results.</p>
+
+    <h2>7. Changes to this disclaimer</h2>
+    <p>We may update this Disclaimer from time to time to reflect changes in our practices or legal requirements. Any updates will be posted here with a revised date. Significant changes will be communicated via email or a prominent notice on the site.</p>
+
+    <div class="highlight-box" style="background: #2c2b28; color:#faf7f2; border-left-color: #b15e3c;">
+      <p style="color:#faf7f2; opacity:0.9;"><strong style="color:#b15e3c;">✧ A final note:</strong> Thank you for being here. We treat this space with care, and we hope you do too. If you have questions about this disclaimer, you can reach us at <strong style="color:#faf7f2;">hello@emberleafcedar.com</strong>.</p>
+    </div>
+  </div>
+
+  <!-- extra touch: mini trust signals -->
+  <div style="background:#fcf9f5; padding:1.6rem 2rem; border-radius:100px 20px 100px 20px; margin:2rem 0 2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+    <div><span class="inline-icon"></span> <strong>Honest content</strong> · personal &amp; transparent</div>
+    <div><span class="inline-icon"></span> <strong>No advice</strong> · not a substitute for expertise</div>
+    <div><span class="inline-icon"></span> <strong>Respectful</strong> · we value your trust</div>
+  </div>
+
+  <!-- footer (matching the journal) -->
+  <footer class="footer">
+    <div class="col">
+      <h4>Emberleaf Cedar Loft</h4>
+      <p style="opacity:0.7; font-size:0.85rem; line-height:1.5;">A journal for the grounded life. Stories, protocols, and recipes from the edge of the wild.</p>
+      <p style="margin-top:0.8rem; opacity:0.4;">© 2026 · handcrafted</p>
+    </div>
+    <div class="col">
+      <h4>Explore</h4>
+      <a href="#">Blog</a>
+      <a href="#">Categories</a>
+      <a href="#">Authors</a>
+      <a href="#">Archive</a>
+      <a href="#">Resources</a>
+    </div>
+    <div class="col">
+      <h4>Information</h4>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Editorial Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="col">
+      <h4>Legal</h4>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="#">Sitemap</a>
+    </div>
+    <div class="footer-small">
+      Emberleaf Cedar Loft · all rights reserved · crafted with intention
+    </div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>
